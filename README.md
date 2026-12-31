@@ -6,6 +6,12 @@ I wanted to find out, so I explored about 114,000 Spotify tracks and built an in
 
 The short answer: no single audio feature tells you much on its own.
 
+## 🎧 Try it live
+
+Curious how your favourite genre stacks up? Pick it, move the popularity slider and see what changes. There's nothing to install.
+
+**[Open the dashboard](https://what-makes-a-song-popular-ibhyrbkbsgpjzqsttpz4bl.streamlit.app/)**
+
 ## What I found
 
 - Most songs have low to moderate popularity.
