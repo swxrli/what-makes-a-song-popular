@@ -1,143 +1,84 @@
 # 🎵 What Makes a Song Popular?
 
-An exploratory data analysis (EDA) project that investigates whether a song's audio characteristics influence its popularity on Spotify using Python, Pandas, and Matplotlib.
+Is it the energy? The beat you can dance to? Or just the genre?
 
----
+I wanted to find out, so I explored about 114,000 Spotify tracks and built an interactive dashboard to see how a song's sound relates to its popularity.
 
-## 📌 Project Objective
+The short answer: no single audio feature tells you much on its own.
 
-The objective of this project is to explore whether Spotify audio features such as danceability, energy, loudness, acousticness, instrumentalness, tempo, genre, and explicit content have any relationship with song popularity.
+## What I found
 
----
+- Most songs have low to moderate popularity.
+- About 14% have a popularity score of zero, and only two reach 100.
+- Loudness has the strongest positive correlation with popularity among the features I looked at.
+- Instrumentalness has the strongest negative one.
+- None of these relationships is strong.
 
-## 📊 Dataset
+These are correlations, not causes. Making a track louder won't necessarily make it a hit.
 
-| Attribute | Value |
-|-----------|-------|
-| Total Songs | 113,999 |
-| Features | 20 |
-| Source | Spotify Songs Dataset |
+## The questions I asked
 
----
+1. How is popularity spread across songs?
+2. Which genres are the most popular on average?
+3. Do danceability and energy matter?
+4. Does loudness?
+5. Which audio features are most closely linked to popularity?
+6. How do the features relate to each other?
 
-## 🔍 Questions Explored
+## Explore it yourself
 
-- Which artists appear most frequently?
-- Which genres have the highest average popularity?
-- How is song popularity distributed?
-- Does danceability influence popularity?
-- Does energy influence popularity?
-- Are explicit songs more popular?
-- Which audio features are most correlated with popularity?
+Pick a genre, set a popularity range and look around. The dashboard has four tabs:
 
----
+| Tab | What you'll see |
+|---|---|
+| 📈 Popularity | How scores are spread, and the top 10 genres |
+| 🎧 Sound | Density heatmaps and trend lines for each audio feature |
+| 🔗 Correlations | Which features move with popularity, and with each other |
+| 🔎 Songs | The tracks themselves, searchable and downloadable as CSV |
 
-# 📈 Visualizations
+## Run it locally
 
-## Popularity Distribution
-
-![Popularity Distribution](visuals/popularity_distribution.png)
-
----
-
-## Correlation Heatmap
-
-![Correlation Heatmap](visuals/correlation_heatmap.png)
-
----
-
-## Feature Correlation Ranking
-
-![Correlation Ranking](visuals/popularity_correlation_ranking.png)
-
----
-
-## Explicit vs Non-Explicit Songs
-
-![Explicit Popularity](visuals/explicit_vs_popularity.png)
-
----
-
-# 💡 Key Findings
-
-- Most songs have **low to moderate popularity**.
-- Approximately **14% of songs** have a popularity score of **0**.
-- Only **2 songs** have a popularity score of **100**.
-- Loudness has the strongest positive correlation with popularity, although the relationship is weak.
-- Instrumentalness has the strongest negative correlation.
-- No single audio feature strongly predicts song popularity.
-
----
-
-# 🛠 Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Jupyter Notebook
-- Git
-- GitHub
-
----
-
-# 📂 Project Structure
-
+```bash
+git clone https://github.com/swxrli/what-makes-a-song-popular.git
+cd what-makes-a-song-popular
+pip install -r requirements.txt
+python -m streamlit run app.py
 ```
+
+Streamlit will print a local URL. Open it in your browser.
+
+## About the data
+
+The cleaned dataset has 113,999 records and 20 columns, including track names, artists, genres, popularity scores and audio features.
+
+A track can appear under more than one genre. When "All" genres is selected, the dashboard counts each track only once, so its totals will be lower than the raw record count.
+
+## Built with
+
+Python, Pandas and NumPy for the data work, Matplotlib and Plotly for charts, Streamlit for the app, and Jupyter Notebook for the exploration.
+
+## Project structure
+
+```text
 what-makes-a-song-popular/
-│
 ├── data/
-├── notebook/
+│   └── dataset.csv
+├── notebook/          # exploratory analysis
 ├── notes/
-├── visuals/
+├── visuals/           # EDA charts
+├── app.py
+├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
----
+## What's next
 
-# 🚀 How to Run
+- Look for nonlinear patterns that correlation misses.
+- See how artist popularity and genre affect a track's popularity.
+- Try machine learning models to predict popularity.
+- Add more thorough statistical testing.
 
-1. Clone this repository.
+## About me
 
-```bash
-git clone https://github.com/swxrli/what-makes-a-song-popular.git
-```
-
-2. Install the required libraries.
-
-```bash
-pip install pandas numpy matplotlib
-```
-
-3. Open the notebook in Jupyter Notebook or VS Code.
-
-4. Run the notebook cells in order.
-
----
-
-# 📚 Skills Demonstrated
-
-- Exploratory Data Analysis (EDA)
-- Data Cleaning
-- Data Visualization
-- Correlation Analysis
-- Statistical Interpretation
-- Git Version Control
-- GitHub
-
----
-
-# 🚀 Future Improvements
-
-- Interactive Streamlit Dashboard
-- Machine Learning model for popularity prediction
-- Interactive filtering by genre and artist
-
----
-
-## 👤 Author
-
-**Swarali Tambe**
-
-B.Tech Data Science Student
+I'm **Swarali Tambe**, a B.Tech Data Science student. You can find more of my work on [GitHub](https://github.com/swxrli).
